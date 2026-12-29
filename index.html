@@ -2,128 +2,106 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>音频索引 - yin_ping</title>
   <style>
     body {
       font-family: sans-serif;
-      max-width: 900px;
+      max-width: 800px;
       margin: 40px auto;
       padding: 0 20px;
       background: #111;
       color: #eee;
     }
     h1 { border-bottom: 1px solid #333; padding-bottom: 10px; }
-    .card {
+    #player-card {
+      position: sticky;
+      top: 0;
       background: #1c1c1c;
       padding: 14px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
+      z-index: 10;
     }
-    .name { color: #aaa; font-size: 14px; margin-bottom: 8px; word-break: break-all; }
+    #current {
+      color: #4ade80;
+      font-size: 14px;
+      margin-bottom: 8px;
+      word-break: break-all;
+      min-height: 20px;
+    }
     audio { width: 100%; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      background: #1c1c1c;
+      padding: 12px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #ccc;
+      font-size: 15px;
+      word-break: break-all;
+      transition: background 0.2s;
+    }
+    .item:hover { background: #2a2a2a; color: #fff; }
+    .item.active { background: #2563eb; color: #fff; }
   </style>
 </head>
 <body>
   <h1>🎵 音频索引 (yin_ping - 96k)</h1>
 
-  <div class="card">
-    <div class="name">Painting_Summer-Legal_S_96k.mp3</div>
-    <audio controls preload="metadata" src="Painting_Summer-Legal_S_96k.mp3"></audio>
+  <div id="player-card">
+    <div id="current">点击下方任意音频开始播放</div>
+    <audio id="player" controls preload="none"></audio>
   </div>
 
-  <div class="card">
-    <div class="name">ShadeofLight_96k.mp3</div>
-    <audio controls preload="metadata" src="ShadeofLight_96k.mp3"></audio>
-  </div>
+  <div class="list" id="list"></div>
 
-  <div class="card">
-    <div class="name">dan_lan_96k.mp3</div>
-    <audio controls preload="metadata" src="dan_lan_96k.mp3"></audio>
-  </div>
+  <script>
+    const tracks = [
+      'Painting_Summer-Legal_S_96k.mp3',
+      'ShadeofLight_96k.mp3',
+      'dan_lan_96k.mp3',
+      'feng_ju_hai_ling_Maple_96k.mp3',
+      'gou_xiong_ling_96k.mp3',
+      'ha_lei-xing_chen_96k.mp3',
+      'hua_pu_96k.mp3',
+      'jian_xia-Maple_Warsic_96k.mp3',
+      'jing_mi_zhi_di-OverField_96k.mp3',
+      'liu_ying_96k.mp3',
+      'meng_zhi_cheng-OverField_96k.mp3',
+      'ni_hao_ha_lei_feat._xing_chen_96k.mp3',
+      'ning_jing_ying_ting-OverField_96k.mp3',
+      'que_qiao-shi_an_96k.mp3',
+      'sui_yue_ma_tou-xing_chen_96k.mp3',
+      'xin_chun-OverField_96k.mp3',
+      'yi_bao-luo_tian_yi_96k.mp3',
+      'yi_ren_xing_zhe-xin_hua_96k.mp3',
+      'yu_qing-MoreanP_96k.mp3',
+      'yu_sheng-bai_zao_yin_96k.mp3'
+    ];
 
-  <div class="card">
-    <div class="name">feng_ju_hai_ling_Maple_96k.mp3</div>
-    <audio controls preload="metadata" src="feng_ju_hai_ling_Maple_96k.mp3"></audio>
-  </div>
+    const player = document.getElementById('player');
+    const current = document.getElementById('current');
+    const listEl = document.getElementById('list');
 
-  <div class="card">
-    <div class="name">gou_xiong_ling_96k.mp3</div>
-    <audio controls preload="metadata" src="gou_xiong_ling_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">ha_lei-xing_chen_96k.mp3</div>
-    <audio controls preload="metadata" src="ha_lei-xing_chen_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">hua_pu_96k.mp3</div>
-    <audio controls preload="metadata" src="hua_pu_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">jian_xia-Maple_Warsic_96k.mp3</div>
-    <audio controls preload="metadata" src="jian_xia-Maple_Warsic_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">jing_mi_zhi_di-OverField_96k.mp3</div>
-    <audio controls preload="metadata" src="jing_mi_zhi_di-OverField_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">liu_ying_96k.mp3</div>
-    <audio controls preload="metadata" src="liu_ying_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">meng_zhi_cheng-OverField_96k.mp3</div>
-    <audio controls preload="metadata" src="meng_zhi_cheng-OverField_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">ni_hao_ha_lei_feat._xing_chen_96k.mp3</div>
-    <audio controls preload="metadata" src="ni_hao_ha_lei_feat._xing_chen_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">ning_jing_ying_ting-OverField_96k.mp3</div>
-    <audio controls preload="metadata" src="ning_jing_ying_ting-OverField_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">que_qiao-shi_an_96k.mp3</div>
-    <audio controls preload="metadata" src="que_qiao-shi_an_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">sui_yue_ma_tou-xing_chen_96k.mp3</div>
-    <audio controls preload="metadata" src="sui_yue_ma_tou-xing_chen_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">xin_chun-OverField_96k.mp3</div>
-    <audio controls preload="metadata" src="xin_chun-OverField_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">yi_bao-luo_tian_yi_96k.mp3</div>
-    <audio controls preload="metadata" src="yi_bao-luo_tian_yi_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">yi_ren_xing_zhe-xin_hua_96k.mp3</div>
-    <audio controls preload="metadata" src="yi_ren_xing_zhe-xin_hua_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">yu_qing-MoreanP_96k.mp3</div>
-    <audio controls preload="metadata" src="yu_qing-MoreanP_96k.mp3"></audio>
-  </div>
-
-  <div class="card">
-    <div class="name">yu_sheng-bai_zao_yin_96k.mp3</div>
-    <audio controls preload="metadata" src="yu_sheng-bai_zao_yin_96k.mp3"></audio>
-  </div>
+    tracks.forEach((file, idx) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.textContent = file;
+      div.addEventListener('click', () => {
+        document.querySelectorAll('.item').forEach(el => el.classList.remove('active'));
+        div.classList.add('active');
+        current.textContent = '正在加载：' + file;
+        player.src = file;
+        player.load();
+        player.play().then(() => {
+          current.textContent = '正在播放：' + file;
+        }).catch(() => {
+          current.textContent = '已加载：' + file + '（请点播放键）';
+        });
+      });
+      listEl.appendChild(div);
+    });
+  </script>
 </body>
 </html>
